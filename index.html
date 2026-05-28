@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Question 💜</title>
+  <link rel="stylesheet" href="dist/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f9f0ff 0%, #ffe4f0 50%, #fff0f8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Nunito', sans-serif;
+      padding: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 32px;
+      padding: 3rem 2.5rem;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 8px 40px rgba(180, 100, 160, 0.15);
+      border: 1.5px solid #f5d0e8;
+    }
+
+    .bear { font-size: 5rem; display: block; margin-bottom: 1rem; animation: bounce 2s infinite; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hearts { font-size: 2.2rem; letter-spacing: 6px; margin-bottom: 1rem; }
+
+    .title {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.9rem;
+      color: #b05090;
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .subtitle { font-size: 1rem; color: #c878a8; margin-bottom: 2.5rem; }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #d966a8, #b045a0);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 1rem 2.8rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(180, 70, 150, 0.35);
+      margin: 0.5rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-yes:hover { transform: scale(1.07); box-shadow: 0 6px 28px rgba(180, 70, 150, 0.45); }
+
+    .btn-no {
+      background: white;
+      color: #c070a8;
+      border: 2px solid #f0b0d0;
+      border-radius: 50px;
+      padding: 1rem 2.8rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      position: fixed;
+      z-index: 9999;
+      white-space: nowrap;
+    }
+
+    .success { display: none; flex-direction: column; align-items: center; }
+    .success .yay { font-family: 'Pacifico', cursive; font-size: 2.2rem; color: #b045a0; margin: 1rem 0 0.5rem; }
+    .success .sub { font-size: 1rem; color: #c878a8; }
+    .confetti { font-size: 3rem; animation: spin 1s linear infinite; }
+
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <span class="bear">🐻</span>
+    <div class="hearts">💜 🌸 💜</div>
+    <h1 class="title">Will you go out on a date with me?</h1>
+    <p class="subtitle">Pretty please? 🥺👉👈</p>
+
+    <div id="question-area">
+      <button class="btn-yes" onclick="sayYes()">Yes! 💕</button>
+      <button class="btn-no" id="noBtn" onclick="dodgeNo()">No 🙈</button>
+    </div>
+
+    <div class="success" id="success">
+      <span class="confetti">🎉</span>
+      <p class="yay">Yay!! 🎊</p>
+      <p class="sub">I knew you'd say yes! This is going to be amazing 💜🌸</p>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    let clicks = 0;
+
+    function placeNoRandomly() {
+      const margin = 30;
+      const maxX = window.innerWidth - noBtn.offsetWidth - margin;
+      const maxY = window.innerHeight - noBtn.offsetHeight - margin;
+      noBtn.style.left = Math.max(margin, Math.random() * maxX) + 'px';
+      noBtn.style.top = Math.max(margin, Math.random() * maxY) + 'px';
+    }
+
+    function dodgeNo() {
+      clicks++;
+      placeNoRandomly();
+      const msgs = ['No 🙈', 'Nope!', 'Try again 😏', 'Hehe no~', 'Not today!', 'Catch me!'];
+      noBtn.textContent = msgs[Math.min(clicks, msgs.length - 1)];
+      if (clicks >= 3) {
+        noBtn.style.fontSize = Math.max(10, 18 - clicks * 1.5) + 'px';
+        noBtn.style.padding = '0.5rem 1.5rem';
+      }
+    }
+
+    noBtn.addEventListener('mouseover', placeNoRandomly);
+
+    function sayYes() {
+      document.getElementById('question-area').style.display = 'none';
+      noBtn.style.display = 'none';
+      const s = document.getElementById('success');
+      s.style.display = 'flex';
+    }
+   function sayYes() {
+  window.location.href = 'datetype.html';
+}
+  </script>
+
+</body>
+</html>
